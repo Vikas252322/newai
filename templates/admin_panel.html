@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — LuminaAI{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+  <div class="admin-header">
+    <div>
+      <h1>Admin Panel</h1>
+      <p class="admin-sub">Internal — not linked from public UI</p>
+    </div>
+    <a href="{{ url_for('chat.dashboard') }}" class="btn-nav-ghost">← Back to Dashboard</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="admin-stats">
+    <div class="admin-stat-card">
+      <div class="asc-num">{{ total_users }}</div>
+      <div class="asc-label">Total Users</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="asc-num">{{ total_chats }}</div>
+      <div class="asc-label">Total Messages</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="asc-num">{{ users | selectattr('is_admin') | list | length }}</div>
+      <div class="asc-label">Admins</div>
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  <div class="admin-section">
+    <h2>All Users</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Username</th><th>Email</th><th>Admin</th><th>Joined</th><th>Chats</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+          <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              {% if user.is_admin %}
+                <span class="badge-admin">Admin</span>
+              {% else %}
+                <span class="badge-user">User</span>
+              {% endif %}
+            </td>
+            <td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else '—' }}</td>
+            <td>{{ user.chats | length }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Chats -->
+  <div class="admin-section">
+    <h2>Recent Chat Logs <span class="admin-count">(last 100)</span></h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>User</th><th>Message</th><th>Response</th><th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for chat in chats %}
+          <tr>
+            <td>{{ chat.id }}</td>
+            <td>{{ chat.user.username if chat.user else '—' }}</td>
+            <td class="truncate">{{ chat.message[:80] }}{% if chat.message|length > 80 %}…{% endif %}</td>
+            <td class="truncate">{{ chat.response[:80] }}{% if chat.response|length > 80 %}…{% endif %}</td>
+            <td>{{ chat.timestamp.strftime('%Y-%m-%d %H:%M') if chat.timestamp else '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

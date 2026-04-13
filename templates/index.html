@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}LuminaAI — Think Better with AI{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-grid"></div>
+    </div>
+    <div class="hero-container">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Powered by Google Gemini
+        </div>
+        <h1 class="hero-title">
+            Think Better<br>
+            <span class="hero-title-accent">with AI</span>
+        </h1>
+        <p class="hero-subtitle">
+            LuminaAI is your intelligent conversation partner — built for clarity,
+            depth, and speed. Ask anything, explore everything.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('auth.register') }}" class="btn-hero-primary">
+                Start for free
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="{{ url_for('main.features') }}" class="btn-hero-ghost">See features</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-num">∞</span>
+                <span class="stat-label">Conversations</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">~1s</span>
+                <span class="stat-label">Response time</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Free to use</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat preview mockup -->
+    <div class="hero-mockup">
+        <div class="mockup-window">
+            <div class="mockup-header">
+                <div class="mockup-dot red"></div>
+                <div class="mockup-dot yellow"></div>
+                <div class="mockup-dot green"></div>
+                <span class="mockup-title">New Chat</span>
+            </div>
+            <div class="mockup-chat">
+                <div class="mockup-msg user">
+                    <span>Explain quantum entanglement simply</span>
+                </div>
+                <div class="mockup-msg ai">
+                    <div class="mockup-avatar">◈</div>
+                    <div class="mockup-text">
+                        <span class="typing-line">Imagine two coins flipped together...</span>
+                        <span class="typing-line delay-1">No matter the distance apart,</span>
+                        <span class="typing-line delay-2">they always land on opposite sides.</span>
+                    </div>
+                </div>
+                <div class="mockup-input-bar">
+                    <input type="text" placeholder="Ask me anything..." readonly>
+                    <button>→</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Preview -->
+<section class="home-features">
+    <div class="section-container">
+        <div class="section-label">WHY LUMINA</div>
+        <h2 class="section-title">Built different.</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Real-time responses powered by Gemini's latest models. No waiting, no lag.</p>
+            </div>
+            <div class="feature-card feature-card-dark">
+                <div class="feature-icon">🧠</div>
+                <h3>Context-Aware</h3>
+                <p>Remembers your conversation history within each session for deeper, smarter replies.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure by Design</h3>
+                <p>Your chats are private. Hashed passwords, session auth, and CSRF protection built-in.</p>
+            </div>
+            <div class="feature-card feature-card-accent">
+                <div class="feature-icon">📁</div>
+                <h3>Chat History</h3>
+                <p>Every conversation saved. Switch between sessions, revisit old ideas, delete what you don't need.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="home-cta">
+    <div class="section-container">
+        <div class="cta-box">
+            <h2>Ready to think better?</h2>
+            <p>Join LuminaAI today — completely free, no credit card required.</p>
+            <a href="{{ url_for('auth.register') }}" class="btn-cta">Create your account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

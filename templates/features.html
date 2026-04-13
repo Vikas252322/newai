@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Features — LuminaAI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-bg">
+        <div class="hero-orb hero-orb-2"></div>
+    </div>
+    <div class="section-container">
+        <div class="section-label">FEATURES</div>
+        <h1 class="page-title">Everything you need.<br>Nothing you don't.</h1>
+        <p class="page-subtitle">LuminaAI packs real, meaningful features into a clean experience that gets out of your way.</p>
+    </div>
+</section>
+
+<section class="features-detailed">
+    <div class="section-container">
+
+        <div class="feature-detail-row">
+            <div class="feature-detail-visual">
+                <div class="visual-card visual-chat">
+                    <div class="vc-msg vc-user">What's the capital of Japan?</div>
+                    <div class="vc-msg vc-ai">
+                        <span class="vc-icon">◈</span>
+                        Tokyo is the capital of Japan — a city of 14 million...
+                    </div>
+                    <div class="vc-msg vc-user">Tell me more about its history</div>
+                    <div class="vc-msg vc-ai typing">
+                        <span class="vc-icon">◈</span>
+                        <span class="dot-pulse"><span></span><span></span><span></span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-detail-text">
+                <div class="feature-num">01</div>
+                <h2>Contextual AI Chat</h2>
+                <p>LuminaAI maintains conversation context throughout each session, allowing for natural multi-turn exchanges. Ask follow-up questions, request clarifications, or shift topics — the AI keeps pace.</p>
+                <ul class="feature-bullets">
+                    <li>Multi-turn conversation memory</li>
+                    <li>Natural language understanding via Gemini</li>
+                    <li>Handles questions, writing, analysis & more</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature-detail-row reverse">
+            <div class="feature-detail-visual">
+                <div class="visual-card visual-history">
+                    <div class="vh-item active">
+                        <span class="vh-icon">💬</span>
+                        <div>
+                            <div class="vh-title">Quantum physics explanation</div>
+                            <div class="vh-time">2 hrs ago</div>
+                        </div>
+                    </div>
+                    <div class="vh-item">
+                        <span class="vh-icon">💬</span>
+                        <div>
+                            <div class="vh-title">Python code review</div>
+                            <div class="vh-time">Yesterday</div>
+                        </div>
+                    </div>
+                    <div class="vh-item">
+                        <span class="vh-icon">💬</span>
+                        <div>
+                            <div class="vh-title">Essay brainstorming</div>
+                            <div class="vh-time">3 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-detail-text">
+                <div class="feature-num">02</div>
+                <h2>Persistent Chat History</h2>
+                <p>Every conversation is automatically saved and organized. Jump between past sessions, revisit breakthrough ideas, or delete what you no longer need — all from the sidebar.</p>
+                <ul class="feature-bullets">
+                    <li>Automatic session saving</li>
+                    <li>Named sessions from your first message</li>
+                    <li>One-click delete per session</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature-detail-row">
+            <div class="feature-detail-visual">
+                <div class="visual-card visual-security">
+                    <div class="sec-row"><span class="sec-icon">🔐</span><span>Password hashing (Werkzeug)</span></div>
+                    <div class="sec-row"><span class="sec-icon">🛡️</span><span>CSRF token protection</span></div>
+                    <div class="sec-row"><span class="sec-icon">🔑</span><span>Session-based auth</span></div>
+                    <div class="sec-row"><span class="sec-icon">🔒</span><span>API key env variables</span></div>
+                </div>
+            </div>
+            <div class="feature-detail-text">
+                <div class="feature-num">03</div>
+                <h2>Security First</h2>
+                <p>User accounts are protected with industry-standard practices. Passwords are hashed, sessions are authenticated, and all forms are CSRF-protected by default.</p>
+                <ul class="feature-bullets">
+                    <li>Werkzeug pbkdf2 password hashing</li>
+                    <li>Flask-WTF CSRF protection</li>
+                    <li>Flask-Login session management</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="features-cta">
+    <div class="section-container">
+        <div class="cta-box">
+            <h2>Try it yourself.</h2>
+            <p>Free account, no credit card. Start chatting in under 30 seconds.</p>
+            <a href="{{ url_for('auth.register') }}" class="btn-cta">Create Free Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
